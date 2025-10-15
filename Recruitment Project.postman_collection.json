@@ -1,0 +1,248 @@
+{
+	"info": {
+		"_postman_id": "cb95633e-0a6b-467e-b1ec-158c6464e703",
+		"name": "Recruitment Project",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "48565142",
+		"_collection_link": "https://belahidoost-3536583.postman.co/workspace/Bardia-Elahidoost's-Workspace~9d2ae9d8-7f1c-47f8-8230-e439a764079f/collection/48565142-cb95633e-0a6b-467e-b1ec-158c6464e703?action=share&source=collection_link&creator=48565142"
+	},
+	"item": [
+		{
+			"name": "1. See Available Jobs",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/jobs/",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"jobs",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2. Register Applicant",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"job_position\": 1,\r\n    \"full_name\": \"Bardia Jedi\",\r\n    \"national_id\": \"1112223334\",\r\n    \"phone_number\": \"555-1234\",\r\n    \"degree\": \"MASTER\",\r\n    \"gpa\": 19.5\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/register/",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"register",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3. Change Job Position",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"job_position_id\": 2\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/applicants/1/change-job/",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"applicants",
+						"1",
+						"change-job",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Admin: Login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "username",
+							"value": "bardia",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "2363",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{baseURL}}/token/",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"token",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Admin: View All Applicants",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYwNTM2NTI1LCJpYXQiOjE3NjA1MzYyMjUsImp0aSI6IjIxNWM0MjllOWE3ZjQ1YjQ4YzQ2ODUwMmY4Njg5NzdiIiwidXNlcl9pZCI6IjEifQ.328Va_L9ZcEfYnC8lpx6QXOrAt6bDoLBFRVAUlmTVKw",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/admin/applicants/",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"admin",
+						"applicants",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Admin: Change Tier",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYwNTM2NTI1LCJpYXQiOjE3NjA1MzYyMjUsImp0aSI6IjIxNWM0MjllOWE3ZjQ1YjQ4YzQ2ODUwMmY4Njg5NzdiIiwidXNlcl9pZCI6IjEifQ.328Va_L9ZcEfYnC8lpx6QXOrAt6bDoLBFRVAUlmTVKw",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"tier\": 1\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/admin/applicants/1/change-tier/",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"admin",
+						"applicants",
+						"1",
+						"change-tier",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Admin: Delete Applicant",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzYwNTM2NTI1LCJpYXQiOjE3NjA1MzYyMjUsImp0aSI6IjIxNWM0MjllOWE3ZjQ1YjQ4YzQ2ODUwMmY4Njg5NzdiIiwidXNlcl9pZCI6IjEifQ.328Va_L9ZcEfYnC8lpx6QXOrAt6bDoLBFRVAUlmTVKw",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{baseURL}}/admin/applicants/1/delete/",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"admin",
+						"applicants",
+						"1",
+						"delete",
+						""
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": ""
+		}
+	]
+}
